@@ -1,0 +1,718 @@
+diff --git dist/game/data/scripts/handlers/skill/targets/affectscope/Fan.java dist/game/data/scripts/handlers/skill/targets/affectscope/Fan.java
+index da722668039..4fc265fc975 100644
+--- dist/game/data/scripts/handlers/skill/targets/affectscope/Fan.java
++++ dist/game/data/scripts/handlers/skill/targets/affectscope/Fan.java
+@@ -64,7 +64,14 @@ public class Fan implements IAffectScopeHandler
+ 				return false;
+ 			}
+ 			
+-			if (Math.abs(LocationUtil.calculateAngleFrom(creature, c) - (headingAngle + fanStartAngle)) > fanHalfAngle)
++			final double targetAngle = LocationUtil.calculateAngleFrom(creature, c);
++			final double originAngle = headingAngle + fanStartAngle;
++			double angleDiff = Math.abs(targetAngle - originAngle) % 360;
++			if (angleDiff > 180)
++			{
++				angleDiff = 360 - angleDiff;
++			}
++			if (angleDiff > fanHalfAngle)
+ 			{
+ 				return false;
+ 			}
+diff --git dist/game/data/scripts/handlers/skill/targets/affectscope/FanPB.java dist/game/data/scripts/handlers/skill/targets/affectscope/FanPB.java
+index 58b78bb4435..e8ceaab32ab 100644
+--- dist/game/data/scripts/handlers/skill/targets/affectscope/FanPB.java
++++ dist/game/data/scripts/handlers/skill/targets/affectscope/FanPB.java
+@@ -62,7 +62,14 @@ public class FanPB implements IAffectScopeHandler
+ 				return false;
+ 			}
+ 			
+-			if (Math.abs(LocationUtil.calculateAngleFrom(creature, c) - (headingAngle + fanStartAngle)) > fanHalfAngle)
++			final double targetAngle = LocationUtil.calculateAngleFrom(creature, c);
++			final double originAngle = headingAngle + fanStartAngle;
++			double angleDiff = Math.abs(targetAngle - originAngle) % 360;
++			if (angleDiff > 180)
++			{
++				angleDiff = 360 - angleDiff;
++			}
++			if (angleDiff > fanHalfAngle)
+ 			{
+ 				return false;
+ 			}
+diff --git dist/game/data/stats/skills/31400-31499.xml dist/game/data/stats/skills/31400-31499.xml
+--- dist/game/data/stats/skills/31400-31499.xml
++++ dist/game/data/stats/skills/31400-31499.xml
+@@ -3137,11 +3137,12 @@
+ 		</passiveConditions>
+ 		<effects>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31467</skillId> <!-- Warg's Mark -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
+ 				<skillLevel>1</skillLevel>
+ 			</effect>
+ 		</effects>
+@@ -3181,23 +3182,59 @@
+ 			</condition>
+ 		</conditions>
+ 		<effects>
+-			<effect name="HitNumber">
+-				<amount>
+-					<value level="1">3</value>
+-					<value level="2">6</value>
+-					<value level="3">7</value>
+-					<value level="4">8</value>
+-					<value level="5">9</value>
+-					<value level="6">10</value>
+-				</amount>
+-				<mode>DIFF</mode>
+-				<weaponType>
+-					<item>DUALFIST</item>
+-				</weaponType>
+-			</effect>
+-			<effect name="CallSkill">
++			<effect name="TriggerSkillByDamageDealt" fromLevel="1" toLevel="1">
++				<minDamage>1</minDamage>
+ 				<skillId>31487</skillId> <!-- Instinct Activation - Demonstration 1 -->
++				<targetType>ENEMY_ONLY</targetType>
++				<allowSkillAttack>false</allowSkillAttack>
++				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
+ 				<skillLevel>1</skillLevel>
++			</effect>
++			<effect name="TriggerSkillByDamageDealt" fromLevel="2" toLevel="2">
++				<minDamage>1</minDamage>
++				<skillId>31487</skillId>
++				<targetType>ENEMY_ONLY</targetType>
++				<allowSkillAttack>false</allowSkillAttack>
++				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
++				<skillLevel>2</skillLevel>
++			</effect>
++			<effect name="TriggerSkillByDamageDealt" fromLevel="3" toLevel="3">
++				<minDamage>1</minDamage>
++				<skillId>31487</skillId>
++				<targetType>ENEMY_ONLY</targetType>
++				<allowSkillAttack>false</allowSkillAttack>
++				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
++				<skillLevel>3</skillLevel>
++			</effect>
++			<effect name="TriggerSkillByDamageDealt" fromLevel="4" toLevel="4">
++				<minDamage>1</minDamage>
++				<skillId>31487</skillId>
++				<targetType>ENEMY_ONLY</targetType>
++				<allowSkillAttack>false</allowSkillAttack>
++				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
++				<skillLevel>4</skillLevel>
++			</effect>
++			<effect name="TriggerSkillByDamageDealt" fromLevel="5" toLevel="5">
++				<minDamage>1</minDamage>
++				<skillId>31487</skillId>
++				<targetType>ENEMY_ONLY</targetType>
++				<allowSkillAttack>false</allowSkillAttack>
++				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
++				<skillLevel>5</skillLevel>
++			</effect>
++			<effect name="TriggerSkillByDamageDealt" fromLevel="6" toLevel="6">
++				<minDamage>1</minDamage>
++				<skillId>31487</skillId>
++				<targetType>ENEMY_ONLY</targetType>
++				<allowSkillAttack>false</allowSkillAttack>
++				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
++				<skillLevel>6</skillLevel>
+ 			</effect>
+ 		</effects>
+ 	</skill>
+@@ -3226,7 +3263,7 @@
+ 		</conditions>
+ 		<effects>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31468</skillId> <!-- Violent Storm (Instinct) -->
+ 				<targetType>ENEMY_ONLY</targetType>
+ 				<allowSkillAttack>false</allowSkillAttack>
+@@ -3271,10 +3308,10 @@
+ 		</conditions>
+ 		<effects>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31484</skillId> <!-- Enhanced Mark (Instinct) -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
+ 				<skillLevel>
+ 					<value level="1">1</value>
+@@ -3286,11 +3323,12 @@
+ 				</skillLevel>
+ 			</effect>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31467</skillId> <!-- Warg's Mark -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
+ 				<skillLevel>2</skillLevel>
+ 			</effect>
+ 			<effect name="CallSkill">
+@@ -3320,10 +3358,19 @@
+ 		</conditions>
+ 		<effects>
+ 			<effect name="CallSkill">
++				<skillId>31464</skillId> <!-- Instinct Dash Position -->
++				<skillLevel>1</skillLevel>
++			</effect>
++			<effect name="CallSkill">
+ 				<skillId>31490</skillId> <!-- Instinct Activation - Demonstration 4 -->
+ 				<skillLevel>1</skillLevel>
+ 			</effect>
+ 		</effects>
++		<endEffects>
++			<effect name="DispelBySkillId">
++				<skillId>31464</skillId> <!-- Instinct Dash Position -->
++			</effect>
++		</endEffects>
+ 	</skill>
+ 	<skill id="31461" toLevel="6" name="Wolf Strike (Instinct)">
+ 		<!-- Ferocious Warg only needs one hit to strike down the target. On a basic attack, with a certain chance deals additional damage equal to 500% of your P. Atk. and ignores 10% of P. Def. <font color="ECECEC"><Hidden Instinct></font>. You can activate 1 Hidden Instinct. Requires a fist weapon. -->
+@@ -3371,38 +3418,18 @@
+ 		<!-- Additional hit activation. -->
+ 		<icon>icon.s_claw_stigma</icon>
+ 		<operateType>A1</operateType>
+-		<targetType>ENEMY</targetType>
+-		<affectObject>NOT_FRIEND</affectObject>
+-		<affectRange>160</affectRange>
+-		<affectScope>RANGE</affectScope>
+-		<effectPoint>-100</effectPoint>
+-		<isTriggeredSkill>true</isTriggeredSkill>
+-		<targetConditions>
+-			<condition name="OpCheckAbnormal">
+-				<type>MORALE_UP</type>
+-				<level>1</level>
+-				<hasAbnormal>true</hasAbnormal>
+-			</condition>
+-		</targetConditions>
+-		<conditions>
+-			<condition name="EquipWeapon">
+-				<weaponType>
+-					<item>DUALFIST</item>
+-				</weaponType>
+-			</condition>
+-		</conditions>
+-		<effects>
+-			<effect name="PhysicalDamage">
+-				<power>999</power>
+-				<overHit>true</overHit>
+-			</effect>
+-		</effects>
++		<reuseDelay>1000</reuseDelay>
+ 	</skill>
+ 	<skill id="31464" toLevel="1" name="Instinct Dash Position">
+ 		<!-- Lets you use Instinct Dash. -->
+ 		<icon>icon.s_speed_charge</icon>
+-		<operateType>A1</operateType>
++		<operateType>A2</operateType>
++		<targetType>SELF</targetType>
++		<abnormalLevel>1</abnormalLevel>
++		<abnormalTime>-1</abnormalTime>
++		<affectScope>SINGLE</affectScope>
+ 		<isMagic>4</isMagic>
++		<stayAfterDeath>false</stayAfterDeath>
+ 	</skill>
+ 	<skill id="31465" toLevel="6" name="Smell of Blood (Instinct)">
+ 		<!-- Level 1: Warg's animal nature takes over. Restores 2% HP when killing an enemy. Cooldown is fixed at 3 sec. <font color="ECECEC"><Hidden Instinct></font>. You can activate 1 Hidden Instinct. Requires a fist weapon. -->
+@@ -3472,20 +3499,24 @@
+ 			</condition>
+ 		</conditions>
+ 		<effects>
+-			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++			<effect name="TriggerSkillByDamageDealt" fromLevel="1" toLevel="1">
++				<minDamage>1</minDamage>
+ 				<skillId>31471</skillId> <!-- Wolf Zone (Instinct) -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
++				<skillLevel>1</skillLevel>
++			</effect>
++			<effect name="CallSkillOnActionTime" fromLevel="2" toLevel="6">
++				<skillId>31471</skillId> <!-- Wolf Zone (Instinct) -->
+ 				<skillLevel>
+-					<value level="1">1</value>
+ 					<value level="2">2</value>
+ 					<value level="3">3</value>
+ 					<value level="4">4</value>
+ 					<value level="5">5</value>
+ 					<value level="6">6</value>
+ 				</skillLevel>
++				<ticks>3</ticks>
+ 			</effect>
+ 			<effect name="CallSkill">
+ 				<skillId>31489</skillId> <!-- Instinct Activation - Demonstration 3 -->
+@@ -3517,10 +3548,10 @@
+ 			<value level="2">100</value>
+ 		</activateRate>
+ 		<affectScope>SINGLE</affectScope>
+-		<castRange>80</castRange>
++		<castRange>-1</castRange>
+ 		<effectPoint>-100</effectPoint>
+-		<effectRange>400</effectRange>
+-		<hitTime>500</hitTime>
++		<effectRange>-1</effectRange>
++		<hitTime>0</hitTime>
+ 		<isDebuff>true</isDebuff>
+ 		<isMagic>2</isMagic>
+ 		<isTriggeredSkill>true</isTriggeredSkill>
+@@ -3575,8 +3606,7 @@
+ 		<operateType>A1</operateType>
+ 		<targetType>ENEMY</targetType>
+ 		<affectObject>NOT_FRIEND</affectObject>
+-		<affectRange>160</affectRange>
+-		<affectScope>RANGE</affectScope>
++		<affectScope>SINGLE</affectScope>
+ 		<effectPoint>-100</effectPoint>
+ 		<isTriggeredSkill>true</isTriggeredSkill>
+ 		<targetConditions>
+@@ -3606,6 +3636,10 @@
+ 				<criticalChance>10</criticalChance>
+ 				<overHit>true</overHit>
+ 			</effect>
++			<effect name="CallSkill">
++				<skillId>31485</skillId>
++				<skillLevel>1</skillLevel>
++			</effect>
+ 		</effects>
+ 	</skill>
+ 	<skill id="31469" toLevel="1" name="Wolf Strike (Instinct)">
+@@ -3664,6 +3698,7 @@
+ 		<icon>icon.s_wake_range_stigma</icon>
+ 		<operateType>A1</operateType>
+ 		<targetType>SELF</targetType>
++		<abnormalType>AURA_DEBUFF</abnormalType>
+ 		<affectLimit>5-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+ 		<affectRange>
+@@ -3675,8 +3710,8 @@
+ 			<value level="6">400</value>
+ 		</affectRange>
+ 		<affectScope>POINT_BLANK</affectScope>
+-		<basicProperty>PHYSICAL</basicProperty>
+-		<effectPoint>-100</effectPoint>
++		<basicProperty>NONE</basicProperty>
++		<effectPoint>-20000</effectPoint>
+ 		<effectRange>800</effectRange>
+ 		<hitTime>500</hitTime>
+ 		<magicCriticalRate>5</magicCriticalRate>
+@@ -3685,6 +3720,10 @@
+ 				<skillId>31467</skillId> <!-- Warg's Mark -->
+ 				<skillLevel>1</skillLevel>
+ 			</effect>
++			<effect name="AddHate">
++				<power>50000</power>
++			</effect>
++			<effect name="GetAgro" />
+ 		</effects>
+ 	</skill>
+ 	<skill id="31472" toLevel="6" name="Warg's Red Alert">
+@@ -4274,11 +4313,13 @@
+ 		<abnormalTime>
+ 			<value fromLevel="1" toLevel="3">5</value>
+ 			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
+-			<value fromLevel="1" toLevel="3" fromSubLevel="1011" toSubLevel="1020">{base + 10 + (subIndex - 10 * 0.5)}</value>
++			<value fromLevel="1" toLevel="3" fromSubLevel="1011" toSubLevel="1020">{base + 10 + ((subIndex - 10) * 0.5)}</value>
+ 		</abnormalTime>
+ 		<affectScope>SINGLE</affectScope>
+-		<coolTime>500</coolTime>
++		<canCastWhileDisabled>true</canCastWhileDisabled>
++		<coolTime>0</coolTime>
+ 		<effectPoint>379</effectPoint>
++		<excludedFromCheck>true</excludedFromCheck>
+ 		<hitTime>200</hitTime>
+ 		<itemConsumeCount>3</itemConsumeCount>
+ 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+@@ -4295,18 +4336,19 @@
+ 				</weaponType>
+ 			</condition>
+ 		</conditions>
+-		<conditions>
+-			<condition name="EquipWeapon">
+-				<weaponType>
+-					<item>DUALFIST</item>
+-				</weaponType>
+-			</condition>
+-		</conditions>
+ 		<effects>
+ 			<effect name="DispelByCategory">
+ 				<slot>DEBUFF</slot>
+ 				<rate>100</rate>
+-				<max>10</max>
++				<max>255</max>
++			</effect>
++			<effect name="ResistAbnormalByCategory">
++				<amount>
++					<value level="1">-30</value>
++					<value level="2">-60</value>
++					<value level="3">-90</value>
++				</amount>
++				<slot>DEBUFF</slot>
+ 			</effect>
+ 			<effect name="DefenceTrait">
+ 				<PULL>
+@@ -4378,12 +4420,18 @@
+ 				<skillId>31460</skillId> <!-- Moon Jump (Instinct) -->
+ 				<skillLevel>1</skillLevel>
+ 			</condition>
++			<condition name="EquipWeapon">
++				<weaponType>
++					<item>DUALFIST</item>
++				</weaponType>
++			</condition>
+ 		</conditions>
+ 		<effects>
+ 			<effect name="PhysicalDamage">
+ 				<pAtkMod>1.0</pAtkMod>
+ 				<overHit>true</overHit>
+ 			</effect>
++			<effect name="BlockMove" />
+ 		</effects>
+ 	</skill>
+ 	<skill id="31477" toLevel="3" name="Wolf Trap">
+@@ -4459,11 +4507,12 @@
+ 			<value level="3">3</value>
+ 		</abnormalLevel>
+ 		<abnormalTime>
+-			<value level="1">5</value>
+-			<value level="2">7</value>
+-			<value level="3">9</value>
++			<value level="1">3</value>
++			<value level="2">5</value>
++			<value level="3">7</value>
+ 		</abnormalTime>
+ 		<abnormalType>STUN</abnormalType>
++		<abnormalVisualEffect>STUN</abnormalVisualEffect>
+ 		<activateRate>
+ 			<value fromLevel="1" toLevel="3">70</value>
+ 			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
+@@ -4474,6 +4523,9 @@
+ 		<effectPoint>-379</effectPoint>
+ 		<hitTime>1500</hitTime>
+ 		<isDebuff>true</isDebuff>
++		<itemConsumeCount>3</itemConsumeCount>
++		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
++		<lvlBonusRate>30</lvlBonusRate>
+ 		<magicLevel>
+ 			<value level="1">85</value>
+ 			<value level="2">110</value>
+@@ -4485,6 +4537,7 @@
+ 			<value level="3">155</value>
+ 		</mpConsume>
+ 		<reuseDelay>30000</reuseDelay>
++		<trait>SHOCK</trait>
+ 		<conditions>
+ 			<condition name="EquipWeapon">
+ 				<weaponType>
+@@ -4493,7 +4546,9 @@
+ 			</condition>
+ 		</conditions>
+ 		<effects>
+-			<effect name="BlockMove" />
++			<effect name="BlockActions">
++				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
++			</effect>
+ 		</effects>
+ 	</skill>
+ 	<skill id="31478" toLevel="3" name="Intimidating Cry">
+@@ -4576,7 +4631,7 @@
+ 		<abnormalType>CONFUSION</abnormalType>
+ 		<activateRate>
+ 			<value fromLevel="1" toLevel="3">60</value>
+-			<value fromLevel="1" toLevel="3" fromSubLevel="2001" toSubLevel="2020">{base + (base / 100 * subIndex)}</value>
++			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1020">{base + (base / 100 * subIndex)}</value>
+ 		</activateRate>
+ 		<affectLimit>5-12</affectLimit>
+ 		<affectObject>NOT_FRIEND</affectObject>
+@@ -4588,6 +4643,9 @@
+ 		<effectRange>400</effectRange>
+ 		<hitTime>2500</hitTime>
+ 		<isDebuff>true</isDebuff>
++		<itemConsumeCount>3</itemConsumeCount>
++		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
++		<lvlBonusRate>30</lvlBonusRate>
+ 		<magicLevel>
+ 			<value level="1">85</value>
+ 			<value level="2">110</value>
+@@ -4599,6 +4657,7 @@
+ 			<value level="3">155</value>
+ 		</mpConsume>
+ 		<reuseDelay>60000</reuseDelay>
++		<trait>DERANGEMENT</trait>
+ 		<conditions>
+ 			<condition name="EquipWeapon">
+ 				<weaponType>
+@@ -4703,23 +4762,83 @@
+ 	<skill id="31481" toLevel="1" name="Wolf Sprint">
+ 		<!-- Get ready for a wild race. -->
+ 		<icon>icon.s_werewolf_evolving_potential</icon>
+-		<operateType>A1</operateType>
++		<operateType>A2</operateType>
++		<targetType>SELF</targetType>
++		<abnormalLevel>1</abnormalLevel>
++		<abnormalTime>3600</abnormalTime>
++		<abnormalType>TRANSFORM</abnormalType>
++		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
++		<affectScope>SINGLE</affectScope>
++		<basicProperty>NONE</basicProperty>
++		<blockedInOlympiad>true</blockedInOlympiad>
+ 		<effectPoint>1</effectPoint>
++		<hitCancelTime>0</hitCancelTime>
+ 		<hitTime>1000</hitTime>
++		<specialLevel>-1</specialLevel>
++		<conditions>
++			<condition name="CanTransform">
++				<transformId>185</transformId>
++			</condition>
++		</conditions>
++		<effects>
++			<effect name="Transformation">
++				<transformationId>185</transformationId>
++			</effect>
++		</effects>
+ 	</skill>
+ 	<skill id="31482" toLevel="1" name="Wolf Sprint">
+ 		<!-- Get ready for a wild race. -->
+ 		<icon>icon.s_werewolf_evolving_potential</icon>
+-		<operateType>A1</operateType>
++		<operateType>A2</operateType>
++		<targetType>SELF</targetType>
++		<abnormalLevel>1</abnormalLevel>
++		<abnormalTime>3600</abnormalTime>
++		<abnormalType>TRANSFORM</abnormalType>
++		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
++		<affectScope>SINGLE</affectScope>
++		<basicProperty>NONE</basicProperty>
++		<blockedInOlympiad>true</blockedInOlympiad>
+ 		<effectPoint>1</effectPoint>
++		<hitCancelTime>0</hitCancelTime>
+ 		<hitTime>1000</hitTime>
++		<specialLevel>-1</specialLevel>
++		<conditions>
++			<condition name="CanTransform">
++				<transformId>186</transformId>
++			</condition>
++		</conditions>
++		<effects>
++			<effect name="Transformation">
++				<transformationId>186</transformationId>
++			</effect>
++		</effects>
+ 	</skill>
+ 	<skill id="31483" toLevel="1" name="Wolf Sprint">
+ 		<!-- Get ready for a wild race. -->
+ 		<icon>icon.s_werewolf_evolving_potential</icon>
+-		<operateType>A1</operateType>
++		<operateType>A2</operateType>
++		<targetType>SELF</targetType>
++		<abnormalLevel>1</abnormalLevel>
++		<abnormalTime>3600</abnormalTime>
++		<abnormalType>TRANSFORM</abnormalType>
++		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
++		<affectScope>SINGLE</affectScope>
++		<basicProperty>NONE</basicProperty>
++		<blockedInOlympiad>true</blockedInOlympiad>
+ 		<effectPoint>1</effectPoint>
++		<hitCancelTime>0</hitCancelTime>
+ 		<hitTime>1000</hitTime>
++		<specialLevel>-1</specialLevel>
++		<conditions>
++			<condition name="CanTransform">
++				<transformId>187</transformId>
++			</condition>
++		</conditions>
++		<effects>
++			<effect name="Transformation">
++				<transformationId>187</transformationId>
++			</effect>
++		</effects>
+ 	</skill>
+ 	<skill id="31484" toLevel="6" name="Enhanced Mark (Instinct)">
+ 		<!-- Enhanced mark activation. -->
+@@ -4756,4 +4875,7 @@
+ 		<!-- Multiple target hit animation activation. -->
+ 		<icon>icon.s_double_claw</icon>
+ 		<operateType>A1</operateType>
++		<targetType>ENEMY</targetType>
++		<affectScope>SINGLE</affectScope>
++		<isTriggeredSkill>true</isTriggeredSkill>
+ 	</skill>
+@@ -4818,11 +4940,42 @@
+ 			</effect>
+ 		</effects>
+ 	</skill>
+-	<skill id="31487" toLevel="1" name="Instinct Activation - Demonstration 1">
+-		<!-- For Instinct effects and tooltips. -->
+-		<icon>icon.skill30948</icon>
++	<skill id="31487" toLevel="6" name="Instinct Activation - Demonstration 1">
++		<!-- Multiple target hit trigger. -->
++		<icon>icon.s_double_claw</icon>
+ 		<operateType>A1</operateType>
+-		<reuseDelay>1000</reuseDelay>
++		<targetType>ENEMY</targetType>
++		<affectObject>NOT_FRIEND</affectObject>
++		<affectScope>FAN</affectScope>
++		<fanRange>0;0;300;150</fanRange>
++		<affectLimit>
++			<value level="1">3-0</value>
++			<value level="2">6-0</value>
++			<value level="3">7-0</value>
++			<value level="4">8-0</value>
++			<value level="5">9-0</value>
++			<value level="6">10-0</value>
++		</affectLimit>
++		<effectPoint>-100</effectPoint>
++		<isTriggeredSkill>true</isTriggeredSkill>
++		<conditions>
++			<condition name="EquipWeapon">
++				<weaponType>
++					<item>DUALFIST</item>
++				</weaponType>
++			</condition>
++		</conditions>
++		<effects>
++			<effect name="PhysicalDamage">
++				<pAtkMod>1.00</pAtkMod>
++				<criticalChance>10</criticalChance>
++				<overHit>true</overHit>
++			</effect>
++			<effect name="CallSkill">
++				<skillId>31485</skillId>
++				<skillLevel>1</skillLevel>
++			</effect>
++		</effects>
+ 	</skill>
+ 	<skill id="31488" toLevel="1" name="Instinct Activation - Demonstration 2">
+ 		<!-- For Instinct effects and tooltips. -->
+diff --git dist/game/data/stats/transformations/00185.xml dist/game/data/stats/transformations/00185.xml
+--- dist/game/data/stats/transformations/00185.xml
++++ dist/game/data/stats/transformations/00185.xml
+@@ -1,13 +1,17 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/transformations.xsd">
+-	<transform id="185" type="MODE_CHANGE" can_swim="0" normal_attackable="1">
++	<transform id="185" type="RIDING_MODE" can_swim="0" normal_attackable="0">
+ 		<Male>
+ 			<common>
+ 				<base range="80" attackSpeed="300" attackType="SWORD" critRate="5" mAtk="5" pAtk="5" randomDamage="10" />
+ 				<collision radius="14.7" height="36.2" />
+ 				<moving walk="37" run="180" waterWalk="37" waterRun="37" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
+ 			</common>
+-			<actions>1 2 3 4 5 6 7 8 9 11 15 16 17 18 19 21 22 23 32 36 39 40 41 42 43 44 45 46 47 48 50 52 53 54 55 56 57 63 64 65 70 86 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098 1099 1100 1101 1102 1103 1104 1106 1107 1108 1109 1110 1111 1113 1114 1115 1116 1117 1118 1120 1121</actions>
++			<actions>1 3 4 5 6 7 8 9 11 40 50 55 56 57 63 64 90 92 93 94</actions>
++			<skills>
++				<skill id="9210" level="1" /> <!-- Dismount -->
++				<skill id="9206" level="1" /> <!-- Fast Run -->
++			</skills>
+ 		</Male>
+ 		<Female>
+ 			<common>
+@@ -15,7 +19,11 @@
+ 				<collision radius="14.7" height="36.2" />
+ 				<moving walk="37" run="180" waterWalk="37" waterRun="37" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
+ 			</common>
+-			<actions>1 2 3 4 5 6 7 8 9 11 15 16 17 18 19 21 22 23 32 36 39 40 41 42 43 44 45 46 47 48 50 52 53 54 55 56 57 63 64 65 70 86 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098 1099 1100 1101 1102 1103 1104 1106 1107 1108 1109 1110 1111 1113 1114 1115 1116 1117 1118 1120 1121</actions>
++			<actions>1 3 4 5 6 7 8 9 11 40 50 55 56 57 63 64 90 92 93 94</actions>
++			<skills>
++				<skill id="9210" level="1" /> <!-- Dismount -->
++				<skill id="9206" level="1" /> <!-- Fast Run -->
++			</skills>
+ 		</Female>
+ 	</transform>
+ </list>
+\ No newline at end of file
+diff --git dist/game/data/stats/transformations/00186.xml dist/game/data/stats/transformations/00186.xml
+--- dist/game/data/stats/transformations/00186.xml
++++ dist/game/data/stats/transformations/00186.xml
+@@ -1,13 +1,17 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/transformations.xsd">
+-	<transform id="186" type="MODE_CHANGE" can_swim="0" normal_attackable="1">
++	<transform id="186" type="RIDING_MODE" can_swim="0" normal_attackable="0">
+ 		<Male>
+ 			<common>
+ 				<base range="80" attackSpeed="300" attackType="SWORD" critRate="5" mAtk="5" pAtk="5" randomDamage="10" />
+ 				<collision radius="14.7" height="36.2" />
+ 				<moving walk="37" run="180" waterWalk="37" waterRun="37" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
+ 			</common>
+-			<actions>1 2 3 4 5 6 7 8 9 11 15 16 17 18 19 21 22 23 32 36 39 40 41 42 43 44 45 46 47 48 50 52 53 54 55 56 57 63 64 65 70 86 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098 1099 1100 1101 1102 1103 1104 1106 1107 1108 1109 1110 1111 1113 1114 1115 1116 1117 1118 1120 1121</actions>
++			<actions>1 3 4 5 6 7 8 9 11 40 50 55 56 57 63 64 90 92 93 94</actions>
++			<skills>
++				<skill id="9210" level="1" /> <!-- Dismount -->
++				<skill id="9206" level="1" /> <!-- Fast Run -->
++			</skills>
+ 		</Male>
+ 		<Female>
+ 			<common>
+@@ -15,7 +19,11 @@
+ 				<collision radius="14.7" height="36.2" />
+ 				<moving walk="37" run="180" waterWalk="37" waterRun="37" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
+ 			</common>
+-			<actions>1 2 3 4 5 6 7 8 9 11 15 16 17 18 19 21 22 23 32 36 39 40 41 42 43 44 45 46 47 48 50 52 53 54 55 56 57 63 64 65 70 86 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098 1099 1100 1101 1102 1103 1104 1106 1107 1108 1109 1110 1111 1113 1114 1115 1116 1117 1118 1120 1121</actions>
++			<actions>1 3 4 5 6 7 8 9 11 40 50 55 56 57 63 64 90 92 93 94</actions>
++			<skills>
++				<skill id="9210" level="1" /> <!-- Dismount -->
++				<skill id="9206" level="1" /> <!-- Fast Run -->
++			</skills>
+ 		</Female>
+ 	</transform>
+ </list>
+\ No newline at end of file
+diff --git dist/game/data/stats/transformations/00187.xml dist/game/data/stats/transformations/00187.xml
+--- dist/game/data/stats/transformations/00187.xml
++++ dist/game/data/stats/transformations/00187.xml
+@@ -1,13 +1,17 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/transformations.xsd">
+-	<transform id="187" type="MODE_CHANGE" can_swim="0" normal_attackable="1">
++	<transform id="187" type="RIDING_MODE" can_swim="0" normal_attackable="0">
+ 		<Male>
+ 			<common>
+ 				<base range="80" attackSpeed="300" attackType="SWORD" critRate="5" mAtk="5" pAtk="5" randomDamage="10" />
+ 				<collision radius="14.7" height="36.2" />
+ 				<moving walk="37" run="180" waterWalk="37" waterRun="37" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
+ 			</common>
+-			<actions>1 2 3 4 5 6 7 8 9 11 15 16 17 18 19 21 22 23 32 36 39 40 41 42 43 44 45 46 47 48 50 52 53 54 55 56 57 63 64 65 70 86 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098 1099 1100 1101 1102 1103 1104 1106 1107 1108 1109 1110 1111 1113 1114 1115 1116 1117 1118 1120 1121</actions>
++			<actions>1 3 4 5 6 7 8 9 11 40 50 55 56 57 63 64 90 92 93 94</actions>
++			<skills>
++				<skill id="9210" level="1" /> <!-- Dismount -->
++				<skill id="9206" level="1" /> <!-- Fast Run -->
++			</skills>
+ 		</Male>
+ 		<Female>
+ 			<common>
+@@ -15,7 +19,11 @@
+ 				<collision radius="14.7" height="36.2" />
+ 				<moving walk="37" run="180" waterWalk="37" waterRun="37" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
+ 			</common>
+-			<actions>1 2 3 4 5 6 7 8 9 11 15 16 17 18 19 21 22 23 32 36 39 40 41 42 43 44 45 46 47 48 50 52 53 54 55 56 57 63 64 65 70 86 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098 1099 1100 1101 1102 1103 1104 1106 1107 1108 1109 1110 1111 1113 1114 1115 1116 1117 1118 1120 1121</actions>
++			<actions>1 3 4 5 6 7 8 9 11 40 50 55 56 57 63 64 90 92 93 94</actions>
++			<skills>
++				<skill id="9210" level="1" /> <!-- Dismount -->
++				<skill id="9206" level="1" /> <!-- Fast Run -->
++			</skills>
+ 		</Female>
+ 	</transform>
+ </list>
+\ No newline at end of file

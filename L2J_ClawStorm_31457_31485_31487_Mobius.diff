@@ -1,5 +1,20 @@
 --- dist/game/data/stats/skills/31400-31499.xml
 +++ dist/game/data/stats/skills/31400-31499.xml
+@@ -3157,11 +3138,12 @@
+ 		</passiveConditions>
+ 		<effects>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31467</skillId> <!-- Warg's Mark -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
+ 				<skillLevel>1</skillLevel>
+ 			</effect>
+ 		</effects>
 @@ -3201,23 +3201,59 @@
  			</condition>
  		</conditions>
@@ -75,6 +90,34 @@
  			</effect>
  		</effects>
  	</skill>
+@@ -3291,10 +3309,10 @@
+ 		</conditions>
+ 		<effects>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31484</skillId> <!-- Enhanced Mark (Instinct) -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
+ 				<skillLevel>
+ 					<value level="1">1</value>
+@@ -3306,11 +3324,12 @@
+ 				</skillLevel>
+ 			</effect>
+ 			<effect name="TriggerSkillByDamageDealt">
+-				<minDamage>100</minDamage>
++				<minDamage>1</minDamage>
+ 				<skillId>31467</skillId> <!-- Warg's Mark -->
+ 				<targetType>ENEMY_ONLY</targetType>
+-				<allowSkillAttack>false</allowSkillAttack>
++				<allowSkillAttack>true</allowSkillAttack>
+ 				<allowNormalAttack>true</allowNormalAttack>
++				<renewDuration>true</renewDuration>
+ 				<skillLevel>2</skillLevel>
+ 			</effect>
+ 			<effect name="CallSkill">
 @@ -4855,6 +4891,9 @@
  		<!-- Multiple target hit animation activation. -->
  		<icon>icon.s_double_claw</icon>

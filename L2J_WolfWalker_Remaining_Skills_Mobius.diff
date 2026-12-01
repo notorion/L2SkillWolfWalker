@@ -1,15 +1,6 @@
 diff --git dist/game/data/stats/skills/31400-31499.xml dist/game/data/stats/skills/31400-31499.xml
 --- dist/game/data/stats/skills/31400-31499.xml
 +++ dist/game/data/stats/skills/31400-31499.xml
-@@ -761,7 +761,7 @@
- 		<icon>icon.skill31411</icon>
- 		<operateType>DA1</operateType>
- 		<targetType>ENEMY</targetType>
--		<affectLimit>7-0</affectLimit>
-+		<affectLimit>1-7</affectLimit>
- 		<affectObject>NOT_FRIEND</affectObject>
- 		<affectRange>300</affectRange>
- 		<affectScope>RANGE</affectScope>
 @@ -3023,25 +3023,6 @@
  			<value level="5">115</value>
  		</magicLevel>
